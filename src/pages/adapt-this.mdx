@@ -1,0 +1,323 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: Adapt This for Your Hackerspace - HeatSync Labs Governance
+---
+
+import DocumentHeader from '../components/DocumentHeader.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+
+<DocumentHeader
+  title="Adapt This for Your Hackerspace"
+  description="How to customize this governance framework for your own community."
+  lastUpdated={new Date('2024-12-05')}
+/>
+
+<CalloutBox type="tip" title="License">
+  This entire framework is released under Creative Commons BY-SA 4.0.
+  You're free to use, modify, and share it. We only ask that you share
+  your improvements back to the community.
+</CalloutBox>
+
+<section id="quick-start">
+
+## Quick Start Guide
+
+<div class="step-list">
+  <div class="step-card">
+    <h3>Step 1: Download Everything</h3>
+    <p>Get all the documents and source code:</p>
+    <ul>
+      <li>Download the complete package from Resources</li>
+      <li>Clone the GitHub repository</li>
+      <li>Fork for your own modifications</li>
+    </ul>
+  </div>
+
+  <div class="step-card">
+    <h3>Step 2: Find & Replace Basics</h3>
+    <p>Global replacements to make:</p>
+    <ul>
+      <li>"HeatSync Labs" → Your hackerspace name</li>
+      <li>"Mesa, Arizona" → Your location</li>
+      <li>"heatsynclabs.org" → Your domain</li>
+      <li>Contact emails → Your addresses</li>
+    </ul>
+  </div>
+
+  <div class="step-card">
+    <h3>Step 3: Customize Key Numbers</h3>
+    <p>Adjust these to match your needs:</p>
+    <ul>
+      <li>Membership dues amounts</li>
+      <li>Spending authority limits</li>
+      <li>Meeting schedules</li>
+      <li>Proposal timelines (we use 9-14 days)</li>
+      <li>Board size and structure</li>
+    </ul>
+  </div>
+
+  <div class="step-card">
+    <h3>Step 4: Legal Alignment</h3>
+    <p>Match your local requirements:</p>
+    <ul>
+      <li>State/country nonprofit laws</li>
+      <li>Required officer positions</li>
+      <li>Tax-exempt requirements</li>
+      <li>Insurance minimums</li>
+      <li>Liability considerations</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<section id="what-to-keep">
+
+## What to Keep vs What to Change
+
+<div class="comparison-grid">
+  <div class="keep-card">
+    <h3>Keep These Core Elements</h3>
+    <ul>
+      <li><strong>Do-ocracy principles</strong> - They work universally</li>
+      <li><strong>Conflict resolution process</strong> - Time-tested approach</li>
+      <li><strong>Decision framework</strong> - Clear paths for action</li>
+      <li><strong>Board limitations</strong> - Prevents power accumulation</li>
+      <li><strong>Documentation culture</strong> - Essential for continuity</li>
+      <li><strong>"Be excellent"</strong> - Simple, effective principle</li>
+    </ul>
+  </div>
+
+  <div class="change-card">
+    <h3>Customize These Elements</h3>
+    <ul>
+      <li><strong>Membership tiers</strong> - Match your economics</li>
+      <li><strong>Officer roles</strong> - Per legal requirements</li>
+      <li><strong>Meeting frequency</strong> - Based on activity level</li>
+      <li><strong>Tool policies</strong> - Depends on equipment</li>
+      <li><strong>Space-specific rules</strong> - Your layout matters</li>
+      <li><strong>Cultural references</strong> - Make it yours</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<section id="cultural-adaptation">
+
+## Cultural Adaptation
+
+Every hackerspace has its own culture. Here's how to preserve yours
+while adopting this framework:
+
+### Language and Tone
+
+- Adjust formality level to match your community
+- Translate to your primary language(s)
+- Use local idioms and references
+- Match your existing communication style
+
+### Values Emphasis
+
+- Highlight what matters most to your community
+- Add sections for unique priorities
+- Adjust the balance between structure and flexibility
+- Include your origin story and mission
+
+### Community Norms
+
+- Incorporate existing unwritten rules
+- Respect established traditions
+- Acknowledge founding members' contributions
+- Build on what already works
+
+</section>
+
+<section id="technical-setup">
+
+## Technical Setup
+
+### Website Deployment
+
+To deploy your own version of this site:
+
+```
+1. Clone the repository:
+   git clone https://github.com/yourusername/governance-site
+   cd governance-site
+
+2. Install dependencies:
+   npm install
+
+3. Customize content:
+   - Edit pages in src/pages/
+   - Update store in src/stores/hackerspace.ts
+   - Modify styles in src/styles/
+
+4. Build for production:
+   npm run build
+
+5. Deploy to your host:
+   - Static hosting (Netlify, Vercel, GitHub Pages)
+   - Your own server (nginx, Apache)
+   - CDN (CloudFlare Pages)
+```
+
+### Alternative Formats
+
+- **Wiki:** Convert markdown to MediaWiki format
+- **Google Docs:** Import and share with comments enabled
+- **PDF:** Print from browser or use pandoc
+- **Physical:** Print and bind for the space
+
+</section>
+
+<section id="common-modifications">
+
+## Common Modifications
+
+### For Smaller Spaces (under 20 members)
+
+- Simplify board to 3 positions
+- Combine roles (Champion/Secretary)
+- Reduce meeting frequency to quarterly
+- Lower quorum requirements
+- Informal documentation acceptable
+
+### For Larger Spaces (100+ members)
+
+- Add committee structure
+- Implement area captains
+- Create member tiers
+- Formalize training programs
+- Add staff positions
+
+### For Non-US Spaces
+
+- Replace 501(c)(3) with local equivalent
+- Adjust to local nonprofit law
+- Convert measurements and currency
+- Update legal references
+- Consider language translations
+
+</section>
+
+<section id="implementation">
+
+## Implementation Strategy
+
+### For New Hackerspaces
+
+1. Use this as your starting framework
+2. Customize before opening
+3. Get founding member buy-in
+4. File legal paperwork with adapted bylaws
+5. Iterate based on early experience
+
+### For Existing Hackerspaces
+
+1. Compare with current governance
+2. Identify gaps and improvements
+3. Propose changes gradually
+4. Get member feedback
+5. Vote on adoption at meeting
+6. Phase in over time
+
+<CalloutBox type="warning">
+  **Don't break what works!** If your current system is
+  functioning, cherry-pick improvements rather than wholesale replacement.
+</CalloutBox>
+
+</section>
+
+<section id="share-back">
+
+## Share Your Improvements
+
+The hackerspace community thrives on sharing. When you adapt this framework:
+
+- **Document your changes** - Others can learn from them
+- **Share your templates** - Upload to the community repo
+- **Report what worked** - Success stories help others
+- **Share what didn't** - Failures are valuable too
+- **Contribute translations** - Help non-English spaces
+
+### How to Contribute
+
+- Submit pull requests to the main repository
+- Share in hackerspace forums
+- Present at hackerspace conferences
+- Write blog posts about your experience
+- Add to hackerspace.org wiki
+
+</section>
+
+<section id="help">
+
+## Getting Help
+
+Adapting governance can be challenging. Here's where to get help:
+
+### Community Resources
+
+- **Hackerspace Forums:** discuss.hackerspaces.org
+- **Slack/Discord:** Join hackerspace channels
+- **Regional Networks:** Connect with nearby spaces
+- **Conferences:** Meet others who've done this
+
+### Direct Support
+
+- **Email us:** governance@heatsynclabs.org
+- **Video call:** Schedule a consultation
+- **Visit:** Come see how we do things
+- **Mentorship:** We'll pair you with an experienced space
+
+</section>
+
+<section id="checklist">
+
+## Final Checklist
+
+Before launching with your adapted framework:
+
+<div class="checklist">
+  <label><input type="checkbox" /> All names and locations updated</label>
+  <label><input type="checkbox" /> Legal requirements verified</label>
+  <label><input type="checkbox" /> Financial amounts appropriate</label>
+  <label><input type="checkbox" /> Contact information current</label>
+  <label><input type="checkbox" /> Processes match your culture</label>
+  <label><input type="checkbox" /> Members have reviewed drafts</label>
+  <label><input type="checkbox" /> Legal counsel consulted if needed</label>
+  <label><input type="checkbox" /> Documentation accessible to all</label>
+  <label><input type="checkbox" /> Training plan for rollout</label>
+  <label><input type="checkbox" /> Feedback mechanism in place</label>
+</div>
+
+</section>
+
+<CalloutBox type="tip">
+  **Remember:** Perfect is the enemy of done. Start with
+  something workable and improve it over time. Your governance will
+  evolve with your community.
+</CalloutBox>
+
+<section id="acknowledgments">
+
+## Acknowledgments
+
+This framework builds on the work of hundreds of hackerspaces worldwide.
+Special thanks to:
+
+- Mitch Altman and the hackerspace founders
+- Hackerspace Gent for the Blueprint
+- Noisebridge for radical inclusion
+- Pumping Station: One for governance innovation
+- All spaces that shared their documents openly
+- The entire hackerspace community
+
+<p class="text-center">
+  **Now go forth and make things!**
+</p>
+
+</section>
+

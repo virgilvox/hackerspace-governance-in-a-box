@@ -1,5 +1,6 @@
-@import 'variables';
-@import 'reset';
-@import 'typography';
-@import 'utilities';
-@import 'print';
+@use 'variables' as *;
+@use 'reset';
+@use 'typography';
+@use 'utilities';
+@use 'print';
+@use 'responsive';

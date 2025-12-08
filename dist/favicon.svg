@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="10" fill="#0066CC"/>
+  <text x="50" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="50" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="white">H</text>
+</svg>

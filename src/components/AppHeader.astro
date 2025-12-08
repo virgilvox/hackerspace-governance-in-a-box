@@ -1,0 +1,256 @@
+---
+export interface Props {
+  hackerspaceTitle?: string;
+  currentPath?: string;
+  navItems?: Array<{ id: string; title: string; path: string; }>;
+}
+
+const {
+  hackerspaceTitle = "Your Hackerspace",
+  currentPath = "/",
+  navItems = []
+} = Astro.props;
+
+// Get the first 5 nav items for header display
+const mainNavItems = navItems.slice(0, 5);
+---
+
+<header class="app-header">
+  <div class="container">
+    <div class="header-content">
+      <button
+        class="menu-toggle lg:hidden"
+        id="menu-toggle"
+        aria-label="Toggle menu"
+        aria-controls="navigation-menu"
+      >
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <a href="/" class="logo-link">
+        <h1 class="logo">{hackerspaceTitle}</h1>
+      </a>
+
+      <nav class="header-nav hidden lg:flex">
+        {mainNavItems.map((item) => (
+          <a
+            href={item.path}
+            class={`nav-link ${currentPath === item.path ? 'active' : ''}`}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-button"
+          id="theme-toggle"
+          aria-label="Toggle theme"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="sun-icon">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="moon-icon hidden">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button
+          class="icon-button"
+          id="print-button"
+          aria-label="Print page"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <polyline points="6,9 6,2 18,2 18,9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Menu toggle functionality
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar = document.querySelector('.app-sidebar');
+
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      const isOpen = sidebar.classList.contains('open');
+      menuToggle.setAttribute('aria-expanded', isOpen.toString());
+
+      // Update menu icon
+      const svg = menuToggle.querySelector('svg');
+      if (svg) {
+        if (isOpen) {
+          svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+        } else {
+          svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+        }
+      }
+    });
+  }
+
+  // Theme toggle functionality
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    const sunIcon = themeToggle.querySelector('.sun-icon');
+    const moonIcon = themeToggle.querySelector('.moon-icon');
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark-theme');
+      const isDark = document.documentElement.classList.contains('dark-theme');
+
+      if (sunIcon && moonIcon) {
+        if (isDark) {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        } else {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        }
+      }
+    });
+  }
+
+  // Print functionality
+  const printButton = document.getElementById('print-button');
+  if (printButton) {
+    printButton.addEventListener('click', () => {
+      window.print();
+    });
+  }
+</script>
+
+<style>
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-height);
+}
+
+.container {
+  max-width: 100%;
+  padding: 0 var(--space-4);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  gap: var(--space-4);
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background-color 150ms ease-in-out;
+}
+
+.menu-toggle:hover {
+  background-color: var(--color-paper-light);
+}
+
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-link:hover {
+  text-decoration: none;
+}
+
+.logo {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.nav-link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: all 150ms ease-in-out;
+}
+
+.nav-link:hover {
+  background-color: var(--color-paper-light);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background-color: var(--color-paper-light);
+  color: var(--color-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all 150ms ease-in-out;
+}
+
+.icon-button:hover {
+  background-color: var(--color-paper-light);
+  color: var(--color-text);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .header-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+</style>

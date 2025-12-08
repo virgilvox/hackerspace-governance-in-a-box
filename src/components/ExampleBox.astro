@@ -1,0 +1,210 @@
+---
+export interface Props {
+  title?: string;
+  type?: 'good' | 'bad' | 'neutral' | 'scenario';
+  source?: string;
+  className?: string;
+}
+
+const {
+  title,
+  type = 'neutral',
+  source,
+  className = ''
+} = Astro.props;
+
+// Type-specific configuration
+const typeConfig = {
+  good: {
+    icon: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/>',
+    label: 'Good Example',
+    color: 'success'
+  },
+  bad: {
+    icon: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+    label: 'What Not to Do',
+    color: 'error'
+  },
+  neutral: {
+    icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    label: 'Example',
+    color: 'neutral'
+  },
+  scenario: {
+    icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="7.5,4.21 12,6.81 16.5,4.21"/><polyline points="7.5,19.79 7.5,14.6 3,12"/><polyline points="21,12 16.5,14.6 16.5,19.79"/><polyline points="12,22.81 12,17"/><line x1="12" y1="6.81" x2="12" y2="17"/>',
+    label: 'Scenario',
+    color: 'scenario'
+  }
+};
+
+const config = typeConfig[type] || typeConfig.neutral;
+const displayTitle = title || config.label;
+---
+
+<div class={`example-box example-box--${type} ${className}`}>
+  <div class="example-box__header">
+    <div class="example-box__icon">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <Fragment set:html={config.icon} />
+      </svg>
+    </div>
+    <h4 class="example-box__title">{displayTitle}</h4>
+  </div>
+
+  <div class="example-box__content">
+    <slot />
+  </div>
+
+  {source && (
+    <div class="example-box__source">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14,2 14,8 20,8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10,9 9,9 8,9"/>
+      </svg>
+      Source: {source}
+    </div>
+  )}
+</div>
+
+<style>
+.example-box {
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin: var(--space-5) 0;
+  border-left: 4px solid;
+}
+
+.example-box--good {
+  background-color: rgba(5, 150, 105, 0.03);
+  border-left-color: var(--color-success);
+  border-color: rgba(5, 150, 105, 0.2);
+}
+
+.example-box--bad {
+  background-color: rgba(220, 38, 38, 0.03);
+  border-left-color: var(--color-error);
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+.example-box--neutral {
+  background-color: var(--color-paper-light);
+  border-left-color: var(--color-text-muted);
+}
+
+.example-box--scenario {
+  background-color: rgba(0, 102, 204, 0.03);
+  border-left-color: var(--color-accent);
+  border-color: rgba(0, 102, 204, 0.2);
+}
+
+.example-box__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.example-box__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.example-box--good .example-box__icon {
+  background-color: rgba(5, 150, 105, 0.1);
+  color: var(--color-success);
+}
+
+.example-box--bad .example-box__icon {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: var(--color-error);
+}
+
+.example-box--neutral .example-box__icon {
+  background-color: var(--color-paper);
+  color: var(--color-text-muted);
+}
+
+.example-box--scenario .example-box__icon {
+  background-color: rgba(0, 102, 204, 0.1);
+  color: var(--color-accent);
+}
+
+.example-box__title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.example-box__content {
+  line-height: 1.6;
+}
+
+.example-box__content :global(p:first-child) {
+  margin-top: 0;
+}
+
+.example-box__content :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.example-box__content :global(blockquote) {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-border);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.example-box__content :global(code) {
+  background-color: var(--color-paper);
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+}
+
+.example-box__content :global(pre) {
+  background-color: var(--color-paper);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+}
+
+.example-box__source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.example-box__source svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .example-box {
+    padding: var(--space-3);
+  }
+
+  .example-box__header {
+    margin-bottom: var(--space-2);
+  }
+}
+</style>
