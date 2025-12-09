@@ -1,0 +1,149 @@
+---
+import AppHeader from '../components/AppHeader.astro';
+import AppSidebar from '../components/AppSidebar.astro';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Hackerspace Governance in a Box' } = Astro.props;
+
+// Navigation items
+const navItems = [
+  { id: 'home', title: 'Home', path: '/' },
+  { id: 'do-ocracy', title: 'Do-ocracy', path: '/do-ocracy' },
+  { id: 'bylaws', title: 'Bylaws', path: '/bylaws' },
+  { id: 'board', title: 'Board', path: '/board' },
+  { id: 'decision-making', title: 'Decision Making', path: '/decision-making' },
+  { id: 'community-standards', title: 'Community Standards', path: '/community-standards' },
+  { id: 'membership', title: 'Membership', path: '/membership' },
+  { id: 'adapt-this', title: 'Adapt This', path: '/adapt-this' },
+  { id: 'resources', title: 'Resources', path: '/resources' }
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="app-container">
+      <AppHeader
+        hackerspaceTitle="Your Hackerspace"
+        currentPath={Astro.url.pathname}
+        navItems={navItems}
+      />
+      <div class="mobile-overlay" id="mobile-overlay"></div>
+      <div class="app-body">
+        <AppSidebar
+          navItems={navItems}
+          currentPath={Astro.url.pathname}
+        />
+        <main class="app-main">
+          <div class="content-container">
+            <slot />
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Mobile navigation handling
+      const mobileOverlay = document.getElementById('mobile-overlay');
+      const sidebar = document.querySelector('.app-sidebar');
+      const menuToggle = document.getElementById('mobile-menu-toggle');
+      const sidebarClose = document.getElementById('sidebar-close');
+
+      function openSidebar() {
+        sidebar?.classList.add('is-open');
+        mobileOverlay?.classList.add('is-visible');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSidebar() {
+        sidebar?.classList.remove('is-open');
+        mobileOverlay?.classList.remove('is-visible');
+        document.body.style.overflow = '';
+      }
+
+      menuToggle?.addEventListener('click', openSidebar);
+      sidebarClose?.addEventListener('click', closeSidebar);
+      mobileOverlay?.addEventListener('click', closeSidebar);
+
+      // Close sidebar when clicking a link on mobile
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => {
+        item.addEventListener('click', () => {
+          if (window.innerWidth <= 768) {
+            closeSidebar();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+  }
+
+  .app-body {
+    display: flex;
+    flex: 1;
+    padding-top: var(--header-height);
+  }
+
+  .app-main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: var(--space-6);
+    min-width: 0;
+  }
+
+  .content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 250ms ease-in-out, visibility 250ms ease-in-out;
+    z-index: 45;
+  }
+
+  .mobile-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (max-width: 768px) {
+    .app-main {
+      margin-left: 0;
+      padding: var(--space-5);
+    }
+  }
+
+  @media (min-width: 769px) {
+    .mobile-overlay {
+      display: none;
+    }
+  }
+</style>

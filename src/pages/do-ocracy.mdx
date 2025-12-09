@@ -1,0 +1,241 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: The Do-ocracy Guide - HeatSync Labs Governance
+---
+
+import DocumentHeader from '../components/DocumentHeader.astro';
+import CalloutBox from '../components/CalloutBox.astro';
+import DecisionCard from '../components/DecisionCard.astro';
+import ExampleBox from '../components/ExampleBox.astro';
+import ProcessStep from '../components/ProcessStep.astro';
+
+<DocumentHeader
+  title="The Do-ocracy Guide"
+  description="How to actually get things done at HeatSync Labs. If you want something done: Just do it!"
+  lastUpdated={new Date('2024-12-05')}
+/>
+
+<CalloutBox type="tip" title="The Golden Rule">
+  **If you want something done: Just do it!**
+
+  Doing a task is in itself justification for you being the person who does that job.
+  Authority is earned through action, not election.
+</CalloutBox>
+
+<section id="what-is-doocracy">
+
+## What is Do-ocracy?
+
+<p class="lead">
+In a do-ocracy, individuals choose to take on tasks and roles independently.
+The authority to make decisions and take action lies with those who do the work.
+</p>
+
+This is different from democracy (where everyone votes) and different from
+meritocracy (where the "best" person does it). In a do-ocracy, **whoever
+shows up and does the work has the authority to make decisions about that work.**
+
+### Core Principles
+
+- **Initiative:** Don't wait for permission or assignment
+- **Action:** Doing beats planning
+- **Communication:** Tell others what you're doing
+- **Openness:** Be receptive to feedback and help
+- **Responsibility:** Own your actions and their outcomes
+
+</section>
+
+<section id="how-it-works">
+
+## How It Works in Practice
+
+<div class="process-steps">
+  <ProcessStep number="1" title="See a Need">
+    Notice something that needs doing: broken equipment, messy area, missing documentation, cool project idea.
+  </ProcessStep>
+
+  <ProcessStep number="2" title="Communicate Intent">
+    For significant actions, post your plan on the wiki, Slack, or physical board. This allows for feedback.
+  </ProcessStep>
+
+  <ProcessStep number="3" title="Seek Input">
+    Actively ask for feedback, especially from those who might be affected. Address constructive objections.
+  </ProcessStep>
+
+  <ProcessStep number="4" title="Take Action">
+    If no unresolvable objections arise within 9-14 days (or immediately for small tasks), proceed responsibly.
+  </ProcessStep>
+
+  <ProcessStep number="5" title="Document Results">
+    Record what you did, how much it cost, and any relevant details for future reference.
+  </ProcessStep>
+</div>
+
+</section>
+
+<section id="when-to-act">
+
+## When to Just Act vs When to Discuss
+
+<div class="decision-grid">
+  <DecisionCard type="act" title="Just Do It">
+    - Cleaning and organizing
+    - Fixing broken things
+    - Routine maintenance
+    - Documentation improvements
+    - Small improvements (under $50)
+    - Reversible changes
+    - Safety fixes
+  </DecisionCard>
+
+  <DecisionCard type="discuss" title="Seek Feedback First">
+    - Changes affecting others' work
+    - Spending $50-$200
+    - Moving/reorganizing shared spaces
+    - New policies or procedures
+    - Tool modifications
+    - Events using significant space
+  </DecisionCard>
+
+  <DecisionCard type="vote" title="Needs Formal Approval">
+    - Spending over $200
+    - Permanent infrastructure changes
+    - Legal commitments
+    - Bylaw changes
+    - Safety policy changes
+    - Membership decisions
+  </DecisionCard>
+</div>
+
+</section>
+
+<section id="practical-examples">
+
+## Practical Examples
+
+<ExampleBox title="Example: Organizing a Workshop">
+  Sarah wants to run a soldering workshop:
+
+  1. She posts on Slack: "Planning a soldering workshop for next Saturday 2-5pm"
+  2. Gets feedback about material costs and space availability
+  3. Orders supplies using the workshop budget
+  4. Runs the workshop
+  5. Documents attendance and expenses on the wiki
+
+  <p class="text-muted">
+    Sarah didn't need permission - she took initiative, communicated, and made it happen.
+  </p>
+</ExampleBox>
+
+<ExampleBox title="Example: Tool Area Reorganization">
+  Mike notices the electronics bench is chaotic:
+
+  1. Takes photos of current state
+  2. Posts proposal with mockup on wiki: "Reorganizing electronics bench for better workflow"
+  3. Waits 10 days for feedback, incorporates suggestions
+  4. Spends a Saturday reorganizing with help from volunteers
+  5. Updates tool documentation with new layout
+
+  <p class="text-muted">
+    Mike communicated first because this affected others' workspaces, but still led the change himself.
+  </p>
+</ExampleBox>
+
+</section>
+
+<section id="budget">
+
+## Do-ocracy Budget Guidelines
+
+| Amount | Process | Documentation |
+|--------|---------|---------------|
+| Under $50 | Just do it | Save receipt, note in expense log |
+| $50 - $200 | Post intent, wait 72 hours for feedback | Receipt + brief wiki entry |
+| Over $200 | Formal proposal at meeting | Full proposal + receipts + report |
+
+<CalloutBox type="info">
+  **Reimbursement:** Submit receipts with documentation to the
+  treasurer. Approved do-ocracy expenses are reimbursed within 30 days.
+</CalloutBox>
+
+</section>
+
+<section id="boundaries">
+
+## Boundaries and Limitations
+
+### Do-ocracy Does NOT Apply To:
+
+- **Safety violations:** Never compromise safety for expediency
+- **Others' property:** Don't modify someone else's project without permission
+- **Irreversible changes:** Major alterations need group consensus
+- **Legal matters:** Contracts, liability issues need board approval
+- **Access control:** Membership and access decisions follow formal process
+
+### Conflict Resolution
+
+When do-ocracy actions conflict:
+
+1. **Direct dialogue:** Talk to each other first
+2. **Seek mediation:** Ask a neutral member to help
+3. **Community input:** Bring to next meeting if needed
+4. **Board intervention:** Only for unresolvable disputes
+
+</section>
+
+<section id="tips">
+
+## Tips for Successful Do-ocracy
+
+<div class="tips-grid">
+  <div class="tip">
+    <h4>Start Small</h4>
+    <p>Build trust by successfully completing small projects before taking on major initiatives.</p>
+  </div>
+
+  <div class="tip">
+    <h4>Document Everything</h4>
+    <p>Future members benefit from knowing what was done and why. Over-documentation beats under-documentation.</p>
+  </div>
+
+  <div class="tip">
+    <h4>Ask for Help</h4>
+    <p>Do-ocracy doesn't mean working alone. Recruit others who share your vision.</p>
+  </div>
+
+  <div class="tip">
+    <h4>Accept Feedback Gracefully</h4>
+    <p>Not all ideas work out. Be ready to adjust or even abandon plans based on community input.</p>
+  </div>
+
+  <div class="tip">
+    <h4>Celebrate Successes</h4>
+    <p>Share what you accomplished! It inspires others and builds community momentum.</p>
+  </div>
+
+  <div class="tip">
+    <h4>Learn from Failures</h4>
+    <p>Things will go wrong. Document what didn't work so others can learn.</p>
+  </div>
+</div>
+
+</section>
+
+<CalloutBox type="tip" title="Remember">
+  **Perfect is the enemy of done.** It's better to do something
+  imperfectly than to do nothing perfectly. The community will help iterate
+  and improve over time.
+</CalloutBox>
+
+<section id="resources">
+
+## Resources
+
+- Wiki: Document your projects and read about others
+- Slack #do-ocracy: Coordinate with other doers
+- Physical board: Post plans and gather feedback
+- Treasurer: Submit reimbursement requests
+- Meeting notes: Review past do-ocracy discussions
+
+</section>
+

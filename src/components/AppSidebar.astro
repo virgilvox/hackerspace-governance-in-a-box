@@ -1,0 +1,178 @@
+---
+export interface Props {
+  navItems?: Array<{ id: string; title: string; path: string; }>;
+  currentPath?: string;
+}
+
+const {
+  navItems = [],
+  currentPath = "/"
+} = Astro.props;
+---
+
+<aside
+  class="app-sidebar"
+  id="navigation-menu"
+>
+  <nav class="sidebar-nav" role="navigation">
+    {navItems.map((item) => (
+      <a
+        href={item.path}
+        class={`sidebar-link ${currentPath === item.path ? 'active' : ''}`}
+      >
+        <span class="sidebar-link-text">{item.title}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="sidebar-footer">
+    <p class="text-small text-muted">
+      Governance in a Box
+    </p>
+    <p class="text-xs text-muted">
+      Adapt for your hackerspace
+    </p>
+  </div>
+</aside>
+
+<div class="sidebar-backdrop lg:hidden" id="sidebar-backdrop"></div>
+
+<script>
+  // Close sidebar when backdrop is clicked
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const sidebar = document.querySelector('.app-sidebar');
+  const menuToggle = document.getElementById('menu-toggle');
+
+  if (backdrop && sidebar) {
+    backdrop.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+        // Reset menu icon
+        const svg = menuToggle.querySelector('svg');
+        if (svg) {
+          svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+        }
+      }
+    });
+  }
+
+  // Close sidebar when a navigation link is clicked (mobile)
+  const sidebarLinks = document.querySelectorAll('.sidebar-link');
+  sidebarLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (sidebar && window.innerWidth < 1024) {
+        sidebar.classList.remove('open');
+        if (menuToggle) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+
+          // Reset menu icon
+          const svg = menuToggle.querySelector('svg');
+          if (svg) {
+            svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+          }
+        }
+      }
+    });
+  });
+
+  // Show/hide backdrop based on sidebar state
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+        const isOpen = sidebar?.classList.contains('open');
+        if (backdrop) {
+          backdrop.style.display = isOpen ? 'block' : 'none';
+        }
+      }
+    });
+  });
+
+  if (sidebar) {
+    observer.observe(sidebar, { attributes: true });
+  }
+</script>
+
+<style>
+.app-sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background-color: var(--color-paper-light);
+  border-right: 1px solid var(--color-border);
+  transform: translateX(-100%);
+  transition: transform 250ms ease-in-out;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.sidebar-link {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: all 150ms ease-in-out;
+}
+
+.sidebar-link:hover {
+  background-color: var(--color-paper);
+  text-decoration: none;
+}
+
+.sidebar-link.active {
+  background-color: var(--color-paper);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.sidebar-link-text {
+  display: block;
+}
+
+.sidebar-footer {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.text-xs {
+  font-size: var(--font-size-xs);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 80;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .app-sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+</style>

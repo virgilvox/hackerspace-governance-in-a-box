@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 // Typography System
 h1, h2, h3, h4, h5, h6 {
   line-height: $line-height-heading;

@@ -1,0 +1,226 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  type?: 'consensus' | 'majority' | 'executive' | 'delegation';
+  timeframe?: string;
+  complexity?: 'low' | 'medium' | 'high';
+  stakeholders?: string[];
+  className?: string;
+}
+
+const {
+  title,
+  description,
+  type = 'consensus',
+  timeframe,
+  complexity = 'medium',
+  stakeholders = [],
+  className = ''
+} = Astro.props;
+
+// Type-specific styling and icons
+const typeConfig = {
+  consensus: {
+    icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    color: 'consensus'
+  },
+  majority: {
+    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><polyline points="9,11 12,14 22,4"/>',
+    color: 'majority'
+  },
+  executive: {
+    icon: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+    color: 'executive'
+  },
+  delegation: {
+    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11l-3-3"/><path d="M22 11l-3 3"/>',
+    color: 'delegation'
+  }
+};
+
+const config = typeConfig[type] || typeConfig.consensus;
+---
+
+<div class={`decision-card decision-card--${type} decision-card--${complexity} ${className}`}>
+  <div class="decision-card__header">
+    <div class="decision-card__icon">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <Fragment set:html={config.icon} />
+      </svg>
+    </div>
+    <div class="decision-card__title-area">
+      <h3 class="decision-card__title">{title}</h3>
+      {description && <p class="decision-card__description">{description}</p>}
+    </div>
+  </div>
+
+  <div class="decision-card__content">
+    <slot />
+  </div>
+
+  {(timeframe || stakeholders.length > 0) && (
+    <div class="decision-card__meta">
+      {timeframe && (
+        <div class="decision-card__meta-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12,6 12,12 16,14"/>
+          </svg>
+          <span>{timeframe}</span>
+        </div>
+      )}
+      {stakeholders.length > 0 && (
+        <div class="decision-card__meta-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>{stakeholders.join(', ')}</span>
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<style>
+.decision-card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  transition: all 150ms ease-in-out;
+  border-left: 4px solid;
+}
+
+.decision-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.decision-card--consensus {
+  border-left-color: var(--color-success);
+}
+
+.decision-card--majority {
+  border-left-color: var(--color-accent);
+}
+
+.decision-card--executive {
+  border-left-color: var(--color-warning);
+}
+
+.decision-card--delegation {
+  border-left-color: var(--color-text-muted);
+}
+
+.decision-card--high {
+  box-shadow: var(--shadow-sm);
+}
+
+.decision-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.decision-card__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-paper-light);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.decision-card--consensus .decision-card__icon {
+  background-color: rgba(5, 150, 105, 0.1);
+  color: var(--color-success);
+}
+
+.decision-card--majority .decision-card__icon {
+  background-color: rgba(0, 102, 204, 0.1);
+  color: var(--color-accent);
+}
+
+.decision-card--executive .decision-card__icon {
+  background-color: rgba(217, 119, 6, 0.1);
+  color: var(--color-warning);
+}
+
+.decision-card--delegation .decision-card__icon {
+  background-color: var(--color-paper-light);
+  color: var(--color-text-muted);
+}
+
+.decision-card__title-area {
+  flex: 1;
+}
+
+.decision-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin: 0 0 var(--space-2) 0;
+  color: var(--color-text);
+}
+
+.decision-card__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.decision-card__content {
+  margin-bottom: var(--space-4);
+}
+
+.decision-card__content :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.decision-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.decision-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.decision-card__meta-item svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .decision-card {
+    padding: var(--space-4);
+  }
+
+  .decision-card__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+
+  .decision-card__meta {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+</style>
